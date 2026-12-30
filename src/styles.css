@@ -338,22 +338,5 @@ section[id] { scroll-margin-top: 64px; }
 .timeline__incoming { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--accent); font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; }
 .timeline__wordmark { color: #16213a; font-size: .82rem; font-weight: 900; line-height: 1.15; text-align: center; letter-spacing: .06em; }
 
-/* Featured project */
-.pcard.pfeature { display: grid; grid-template-columns: 1.3fr 1fr; margin-bottom: 48px; border-color: rgba(0,229,255,.35); background: linear-gradient(135deg, #243049, #1f2736 60%); }
-.pfeature__body { padding: 40px 44px; }
-.pfeature__label { display: block; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
-.pfeature h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.25; margin-bottom: 18px; }
-.pfeature__points { list-style: none; display: grid; gap: 12px; }
-.pfeature__points li { position: relative; padding-left: 20px; color: var(--muted); line-height: 1.75; }
-.pfeature__points li::before { content: ''; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); transform: rotate(45deg) scale(.75); }
-.pfeature__stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.pfeature__stack span { font-size: .74rem; font-weight: 600; color: var(--accent); padding: 6px 13px; border-radius: 999px; background: rgba(0,229,255,.09); border: 1px solid rgba(0,229,255,.28); }
-.pfeature__flow { list-style: none; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 40px 44px; background: rgba(0,0,0,.22); }
-.pfeature__flow li { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: #1b2230; animation: step 2.4s ease-in-out infinite; }
-.pfeature__flow li:not(:last-child)::after { content: ''; position: absolute; left: 34px; top: 100%; width: 2px; height: 26px; background: linear-gradient(var(--accent), rgba(0,229,255,.2)); }
-.pfeature__flow b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #06232a; font-size: .9rem; }
-.pfeature__flow span { display: grid; font-weight: 700; font-size: .95rem; }
-.pfeature__flow small { color: var(--muted); font-weight: 500; font-size: .78rem; }
-@keyframes step { 0%, 60%, 100% { border-color: rgba(255,255,255,.08); box-shadow: none; } 25% { border-color: rgba(0,229,255,.7); box-shadow: 0 0 24px rgba(0,229,255,.22); } }
-@media (max-width: 960px) { .pcard.pfeature { grid-template-columns: 1fr; margin-bottom: 36px; } .pfeature__body, .pfeature__flow { padding: 28px 22px; } }
-@media (prefers-reduced-motion: reduce) { .pfeature__flow li { animation: none; } }
+/* 13 projects: keep the last card centred in the 3-column grid */
+@media (min-width: 1101px) { .pgrid > .pcard:last-child:nth-child(3n+1) { grid-column: 2; } }

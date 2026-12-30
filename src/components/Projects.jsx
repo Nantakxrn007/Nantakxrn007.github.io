@@ -21,6 +21,12 @@ const projects = [
     link: { href: 'https://medium.com/@nantakorn.nac/distinguishing-seizure-activity-from-eeg-artifacts-toward-more-reliable-eeg-interpretation-3abae63e2a8d', label: 'Read on Medium' },
   },
   {
+    title: 'Full-Stack Scholarship Management Platform',
+    img: 'projects/scholarship.webp',
+    bg: '#fdf6e8',
+    text: 'A web platform for a Thammasat University scholarship, integrated with LINE for applications, renewals and announcements. Automated notifications and configurable eligibility criteria replace manual workflows. Built with React, Vite, Tailwind CSS, Hono, Supabase, LINE API and Cloudflare.',
+  },
+  {
     title: 'ELT & Data Warehouse on AWS',
     tag: 'Data Engineering',
     img: 'projects/p4.webp',
@@ -79,22 +85,6 @@ const projects = [
   },
 ]
 
-const feature = {
-  title: 'Full-Stack Scholarship Management Platform',
-  label: 'Scholarship, Thammasat University',
-  points: [
-    'An end-to-end web platform integrated with LINE for scholarship applications, renewals and activity announcements.',
-    'Streamlines administrative approvals and student tracking, replacing manual workflows with automated notifications and configurable eligibility criteria.',
-  ],
-  stack: ['React', 'Vite', 'Tailwind CSS', 'Hono (TypeScript)', 'Supabase (PostgreSQL, RLS)', 'LINE API', 'Cloudflare'],
-  flow: [
-    ['Apply or renew', 'Students use LINE'],
-    ['Eligibility check', 'Configurable criteria'],
-    ['Admin approval', 'Student tracking'],
-    ['Notification', 'Sent automatically'],
-  ],
-}
-
 export default function Projects() {
   const [open, setOpen] = useState(null)
   const gridRef = useRef(null)
@@ -127,36 +117,7 @@ export default function Projects() {
           university course projects. Internship work is not included here.
         </p>
 
-        <div ref={gridRef}>
-        <article className="pcard pfeature">
-          <div className="pfeature__body">
-            <span className="pfeature__label">{feature.label}</span>
-            <h3>{feature.title}</h3>
-            <ul className="pfeature__points">
-              {feature.points.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <div className="pfeature__stack">
-              {feature.stack.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-          </div>
-          <ol className="pfeature__flow">
-            {feature.flow.map(([step, note], i) => (
-              <li key={step} style={{ animationDelay: `${i * 0.6}s` }}>
-                <b>{i + 1}</b>
-                <span>
-                  {step}
-                  <small>{note}</small>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </article>
-
-        <div className="pgrid">
+        <div className="pgrid" ref={gridRef}>
           {projects.map((p, i) => (
             <article key={p.title} className="pcard" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>
               <button
@@ -165,7 +126,7 @@ export default function Projects() {
                 onClick={() => (p.link && p.play ? window.open(p.link.href, '_blank', 'noopener') : setOpen(i))}
                 aria-label={p.play ? `Watch ${p.title}` : `Enlarge ${p.title}`}
               >
-                <img src={p.img} alt={p.title} loading="lazy" />
+                <img src={p.img} alt={p.title} loading="lazy" style={p.bg && { background: p.bg }} />
                 {p.play && <span className="pcard__play" aria-hidden="true" />}
               </button>
               <div className="pcard__body">
@@ -179,7 +140,6 @@ export default function Projects() {
               </div>
             </article>
           ))}
-        </div>
         </div>
       </div>
 
