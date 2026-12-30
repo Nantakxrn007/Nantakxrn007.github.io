@@ -47,6 +47,7 @@ const jobs = [
     period: 'Jan 2027 to May 2027',
     incoming: true,
     role: 'AI Engineer Intern',
+    logo: 'logos/stream.png',
     name: 'Stream I.T. Consulting',
     tags: ['LLM Fine-tuning', 'SFT', 'Data Preparation', 'Model Benchmarking'],
     org: 'Stream I.T. Consulting Ltd.',
@@ -91,7 +92,7 @@ export default function Experience() {
               <div className="timeline__card">
                 <div className="timeline__head">
                   <span className="timeline__logo">
-                    {j.logo ? <img src={j.logo} alt={`${j.name} logo`} /> : <b className="timeline__wordmark">STREAM<br />I.T.</b>}
+                    <img src={j.logo} alt={`${j.name} logo`} />
                   </span>
                   <div>
                     <h3>{j.name}</h3>
