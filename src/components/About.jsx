@@ -11,10 +11,14 @@ const facts = [
 
 const skills = [
   ['Python', 'python.svg'],
+  ['PyTorch', 'pytorch.svg'],
+  ['OpenCV', 'opencv.svg'],
+  ['Traditional Machine Learning', 'ml.svg'],
   ['R', 'r.svg'],
   ['SQL', 'sql.svg'],
   ['Amazon Web Services', 'aws.svg'],
   ['Google Cloud Platform', 'gcp.svg'],
+  ['Cloudflare', 'cloudflare.svg'],
   ['Databricks', 'databricks.svg'],
   ['Power BI', 'powerbi.svg'],
   ['Looker Studio', 'looker.svg'],

@@ -43,6 +43,18 @@ const jobs = [
       <>Built an <strong>AVEVA simulation platform</strong> for internal testing, <strong>reducing software licensing costs</strong>.</>,
     ],
   },
+  {
+    period: 'Jan 2027 to May 2027',
+    incoming: true,
+    role: 'AI Engineer Intern',
+    name: 'Stream I.T. Consulting',
+    tags: ['LLM Fine-tuning', 'SFT', 'Data Preparation', 'Model Benchmarking'],
+    org: 'Stream I.T. Consulting Ltd.',
+    place: 'Bangkok',
+    points: [
+      <>Incoming role focusing on <strong>LLM fine-tuning (SFT)</strong>, <strong>data preparation</strong>, and <strong>benchmarking cloud and open-source AI models</strong>.</>,
+    ],
+  },
 ]
 
 function useReveal() {
@@ -71,12 +83,15 @@ export default function Experience() {
         <ol className="timeline" ref={ref}>
           {jobs.map((j) => (
             <li key={j.name} className="timeline__item">
-              <span className="timeline__date">{j.period}</span>
+              <span className="timeline__date">
+                {j.period}
+                {j.incoming && <em className="timeline__incoming">Incoming</em>}
+              </span>
               <span className="timeline__dot" aria-hidden="true" />
               <div className="timeline__card">
                 <div className="timeline__head">
                   <span className="timeline__logo">
-                    <img src={j.logo} alt={`${j.name} logo`} />
+                    {j.logo ? <img src={j.logo} alt={`${j.name} logo`} /> : <b className="timeline__wordmark">STREAM<br />I.T.</b>}
                   </span>
                   <div>
                     <h3>{j.name}</h3>
